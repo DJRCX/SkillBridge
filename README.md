@@ -114,12 +114,12 @@ The project has 191 automated tests covering:
 - **Integration tests** — Full user flow including proficiency changes, path recomputation, URL persistence, role switching, and the complete specified E2E scenario
 
 ```bash
-npm run test        # Run all tests (191 passing)
+npm run test        # Run all tests (201 passing)
 npm run test:watch  # Watch mode during development
 ```
 
 Current verification status:
-- 191 tests passing
+- 201 tests passing
 - TypeScript strict mode — zero type errors
 - Build-time data validation — passes
 - Production build — succeeds
@@ -134,7 +134,7 @@ The `.kiro/specs/` directory contains the complete specification artifacts:
 
 1. **Phase 1 — Exploration:** Product direction, primary user definition, scope decisions, differentiation analysis, data strategy, and AI strategy — all conducted through structured conversation before writing any specification
 2. **Phase 2 — Specification:** Formal requirements (FR-1 through FR-8, NFR-1 through NFR-4), design document with architecture, data models, algorithm design, and correctness properties
-3. **Phase 3 — Implementation:** 15 tasks executed sequentially following the specification, with verification at each step
+3. **Phase 3 — Implementation:** 16 tasks executed sequentially following the specification, with verification at each step
 
 ### Concrete Kiro-assisted engineering
 
