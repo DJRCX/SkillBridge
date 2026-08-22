@@ -1,0 +1,609 @@
+{
+  "roles": [
+    {
+      "id": "frontend-developer",
+      "name": "Frontend Developer",
+      "track": "React",
+      "description": "Builds interactive user interfaces for web applications using HTML, CSS, JavaScript, and React.",
+      "skills": [
+        "html-fundamentals",
+        "css-layout",
+        "javascript-fundamentals",
+        "version-control-git",
+        "responsive-design",
+        "typescript-basics",
+        "react-fundamentals",
+        "react-state-management",
+        "api-consumption",
+        "frontend-testing"
+      ]
+    },
+    {
+      "id": "backend-developer",
+      "name": "Backend Developer",
+      "track": "Python/FastAPI",
+      "description": "Builds server-side applications, REST APIs, and data-access layers using Python and FastAPI.",
+      "skills": [
+        "python-fundamentals",
+        "version-control-git",
+        "sql-databases",
+        "http-and-rest",
+        "python-data-structures",
+        "fastapi-fundamentals",
+        "database-modeling",
+        "authentication-concepts",
+        "backend-testing",
+        "deployment-basics"
+      ]
+    },
+    {
+      "id": "data-analyst",
+      "name": "Data Analyst",
+      "track": "Python/SQL",
+      "description": "Extracts insights from data using SQL queries, Python scripting, statistical analysis, and visualization.",
+      "skills": [
+        "sql-databases",
+        "python-fundamentals",
+        "version-control-git",
+        "data-manipulation-pandas",
+        "data-visualization",
+        "descriptive-statistics",
+        "exploratory-data-analysis",
+        "data-cleaning",
+        "reporting-communication"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "html-fundamentals",
+      "name": "HTML Fundamentals",
+      "description": "Semantic elements, document structure, forms, accessibility attributes, and content organization.",
+      "prerequisites": [],
+      "resources": {
+        "learn": {
+          "title": "Learn HTML — web.dev",
+          "url": "https://web.dev/learn/html",
+          "provider": "web.dev",
+          "type": "course",
+          "description": "Google's structured course covering semantic HTML, forms, and accessibility from the ground up."
+        },
+        "strengthen": {
+          "title": "HTML elements reference",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element",
+          "provider": "MDN Web Docs",
+          "type": "docs",
+          "description": "Complete element reference for deepening understanding of semantic HTML and lesser-used elements."
+        }
+      }
+    },
+    {
+      "id": "css-layout",
+      "name": "CSS & Layout",
+      "description": "Selectors, the box model, Flexbox, Grid, positioning, and composing page layouts.",
+      "prerequisites": ["html-fundamentals"],
+      "resources": {
+        "learn": {
+          "title": "Learn CSS — web.dev",
+          "url": "https://web.dev/learn/css",
+          "provider": "web.dev",
+          "type": "course",
+          "description": "Comprehensive CSS course covering selectors, layout, specificity, and the cascade."
+        },
+        "strengthen": {
+          "title": "CSS Layout — MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout",
+          "provider": "MDN Web Docs",
+          "type": "docs",
+          "description": "In-depth guides on Flexbox, Grid, multi-column, and positioning techniques."
+        }
+      }
+    },
+    {
+      "id": "javascript-fundamentals",
+      "name": "JavaScript Fundamentals",
+      "description": "Variables, data types, functions, control flow, arrays, objects, closures, and ES2015+ features.",
+      "prerequisites": [],
+      "resources": {
+        "learn": {
+          "title": "JavaScript Algorithms and Data Structures",
+          "url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/",
+          "provider": "freeCodeCamp",
+          "type": "course",
+          "description": "Hands-on course covering JavaScript from variables through advanced array methods and OOP."
+        },
+        "strengthen": {
+          "title": "The Modern JavaScript Tutorial",
+          "url": "https://javascript.info/",
+          "provider": "javascript.info",
+          "type": "tutorial",
+          "description": "Deep-dive reference covering closures, prototypes, async patterns, and browser APIs."
+        }
+      }
+    },
+    {
+      "id": "version-control-git",
+      "name": "Version Control with Git",
+      "description": "Repositories, commits, branches, merging, pull requests, and collaborative workflows.",
+      "prerequisites": [],
+      "resources": {
+        "learn": {
+          "title": "Git and GitHub for Beginners — freeCodeCamp",
+          "url": "https://www.freecodecamp.org/news/git-and-github-for-beginners/",
+          "provider": "freeCodeCamp",
+          "type": "tutorial",
+          "description": "Beginner-friendly walkthrough of Git concepts, basic commands, and GitHub collaboration."
+        },
+        "strengthen": {
+          "title": "Pro Git (2nd edition)",
+          "url": "https://git-scm.com/book/en/v2",
+          "provider": "git-scm.com",
+          "type": "docs",
+          "description": "The definitive Git book covering branching strategies, rebasing, and advanced workflows."
+        }
+      }
+    },
+    {
+      "id": "responsive-design",
+      "name": "Responsive Design",
+      "description": "Media queries, fluid grids, mobile-first approach, viewport units, and responsive images.",
+      "prerequisites": ["css-layout"],
+      "resources": {
+        "learn": {
+          "title": "Learn Responsive Design — web.dev",
+          "url": "https://web.dev/learn/design",
+          "provider": "web.dev",
+          "type": "course",
+          "description": "Structured course on building layouts that adapt to any screen size."
+        },
+        "strengthen": {
+          "title": "Responsive design — MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design",
+          "provider": "MDN Web Docs",
+          "type": "docs",
+          "description": "Detailed reference on media queries, container queries, and responsive patterns."
+        }
+      }
+    },
+    {
+      "id": "typescript-basics",
+      "name": "TypeScript Basics",
+      "description": "Static types, interfaces, type inference, generics, union types, and integrating TypeScript into a JavaScript project.",
+      "prerequisites": ["javascript-fundamentals"],
+      "resources": {
+        "learn": {
+          "title": "TypeScript for JavaScript Programmers",
+          "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html",
+          "provider": "TypeScript",
+          "type": "tutorial",
+          "description": "Official quickstart showing how TypeScript adds types on top of JavaScript you already know."
+        },
+        "strengthen": {
+          "title": "TypeScript Handbook",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+          "provider": "TypeScript",
+          "type": "docs",
+          "description": "Complete handbook covering advanced types, generics, utility types, and module patterns."
+        }
+      }
+    },
+    {
+      "id": "react-fundamentals",
+      "name": "React Fundamentals",
+      "description": "Components, JSX, props, state, hooks (useState, useEffect), event handling, and rendering lists.",
+      "prerequisites": ["javascript-fundamentals", "css-layout"],
+      "resources": {
+        "learn": {
+          "title": "React Quick Start",
+          "url": "https://react.dev/learn",
+          "provider": "React",
+          "type": "tutorial",
+          "description": "Official React tutorial teaching components, state, hooks, and thinking in React."
+        },
+        "strengthen": {
+          "title": "React API Reference",
+          "url": "https://react.dev/reference/react",
+          "provider": "React",
+          "type": "docs",
+          "description": "Complete reference for hooks, components, and advanced React patterns."
+        }
+      }
+    },
+    {
+      "id": "react-state-management",
+      "name": "React State Management",
+      "description": "useReducer, context API, lifting state, derived state, and managing complex component state.",
+      "prerequisites": ["react-fundamentals"],
+      "resources": {
+        "learn": {
+          "title": "Managing State — React docs",
+          "url": "https://react.dev/learn/managing-state",
+          "provider": "React",
+          "type": "tutorial",
+          "description": "Official guide on structuring state, sharing it between components, and preserving/resetting it."
+        },
+        "strengthen": {
+          "title": "useReducer and useContext patterns",
+          "url": "https://react.dev/reference/react/useReducer",
+          "provider": "React",
+          "type": "docs",
+          "description": "Deep reference on useReducer for complex state logic and combining it with context."
+        }
+      }
+    },
+    {
+      "id": "api-consumption",
+      "name": "API Consumption",
+      "description": "HTTP methods, fetch API, handling JSON responses, loading/error states, and REST conventions.",
+      "prerequisites": ["javascript-fundamentals"],
+      "resources": {
+        "learn": {
+          "title": "Working with APIs — The Odin Project",
+          "url": "https://www.theodinproject.com/lessons/node-path-javascript-working-with-apis",
+          "provider": "The Odin Project",
+          "type": "tutorial",
+          "description": "Practical lesson on fetching data from APIs, handling promises, and async/await."
+        },
+        "strengthen": {
+          "title": "Using the Fetch API — MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+          "provider": "MDN Web Docs",
+          "type": "docs",
+          "description": "Complete reference on fetch options, headers, streaming, error handling, and AbortController."
+        }
+      }
+    },
+    {
+      "id": "frontend-testing",
+      "name": "Frontend Testing",
+      "description": "Unit tests, component tests, test runners, assertions, mocking, and testing React components.",
+      "prerequisites": ["react-fundamentals", "typescript-basics"],
+      "resources": {
+        "learn": {
+          "title": "Testing Overview — Vitest",
+          "url": "https://vitest.dev/guide/",
+          "provider": "Vitest",
+          "type": "tutorial",
+          "description": "Getting started with Vitest: writing tests, assertions, mocking, and test configuration."
+        },
+        "strengthen": {
+          "title": "Testing Library — React",
+          "url": "https://testing-library.com/docs/react-testing-library/intro/",
+          "provider": "Testing Library",
+          "type": "docs",
+          "description": "Guide to testing React components by user behavior rather than implementation details."
+        }
+      }
+    },
+    {
+      "id": "python-fundamentals",
+      "name": "Python Fundamentals",
+      "description": "Variables, data types, functions, control flow, modules, file I/O, and virtual environments.",
+      "prerequisites": [],
+      "resources": {
+        "learn": {
+          "title": "Python for Everybody",
+          "url": "https://www.py4e.com/lessons",
+          "provider": "py4e.com",
+          "type": "course",
+          "description": "Beginner-friendly course teaching Python from scratch through practical exercises."
+        },
+        "strengthen": {
+          "title": "Python Tutorial — Official Docs",
+          "url": "https://docs.python.org/3/tutorial/index.html",
+          "provider": "Python.org",
+          "type": "docs",
+          "description": "Official Python tutorial covering standard library features, modules, and idiomatic patterns."
+        }
+      }
+    },
+    {
+      "id": "sql-databases",
+      "name": "SQL & Relational Databases",
+      "description": "Tables, SELECT queries, joins, filtering, aggregation, indexes, and relational data modeling basics.",
+      "prerequisites": [],
+      "resources": {
+        "learn": {
+          "title": "SQLBolt — Interactive SQL Lessons",
+          "url": "https://sqlbolt.com/",
+          "provider": "SQLBolt",
+          "type": "tutorial",
+          "description": "Interactive browser-based lessons teaching SQL from basic SELECT through joins and subqueries."
+        },
+        "strengthen": {
+          "title": "PostgreSQL Tutorial",
+          "url": "https://www.postgresqltutorial.com/",
+          "provider": "PostgreSQL Tutorial",
+          "type": "tutorial",
+          "description": "Comprehensive PostgreSQL-focused tutorial covering advanced queries, functions, and performance."
+        }
+      }
+    },
+    {
+      "id": "http-and-rest",
+      "name": "HTTP & REST Concepts",
+      "description": "HTTP methods, status codes, headers, request/response cycle, REST conventions, and API design principles.",
+      "prerequisites": [],
+      "resources": {
+        "learn": {
+          "title": "HTTP Overview — MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+          "provider": "MDN Web Docs",
+          "type": "tutorial",
+          "description": "Clear introduction to HTTP covering methods, status codes, headers, and the request lifecycle."
+        },
+        "strengthen": {
+          "title": "RESTful API Design — Best Practices",
+          "url": "https://restfulapi.net/",
+          "provider": "restfulapi.net",
+          "type": "docs",
+          "description": "Reference guide on REST constraints, resource naming, versioning, and status code usage."
+        }
+      }
+    },
+    {
+      "id": "python-data-structures",
+      "name": "Python Data Structures & OOP",
+      "description": "Lists, dictionaries, sets, comprehensions, classes, inheritance, dataclasses, and type hints.",
+      "prerequisites": ["python-fundamentals"],
+      "resources": {
+        "learn": {
+          "title": "Data Structures — Python Docs",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html",
+          "provider": "Python.org",
+          "type": "tutorial",
+          "description": "Official guide covering lists, tuples, dictionaries, sets, and comprehensions in depth."
+        },
+        "strengthen": {
+          "title": "Object-Oriented Programming in Python",
+          "url": "https://realpython.com/python3-object-oriented-programming/",
+          "provider": "Real Python",
+          "type": "tutorial",
+          "description": "Thorough guide to classes, inheritance, composition, dataclasses, and Pythonic OOP patterns."
+        }
+      }
+    },
+    {
+      "id": "fastapi-fundamentals",
+      "name": "FastAPI Fundamentals",
+      "description": "Route definitions, path/query parameters, request/response models, dependency injection, and automatic docs.",
+      "prerequisites": ["python-data-structures", "http-and-rest"],
+      "resources": {
+        "learn": {
+          "title": "FastAPI Tutorial — Official Docs",
+          "url": "https://fastapi.tiangolo.com/tutorial/",
+          "provider": "FastAPI",
+          "type": "tutorial",
+          "description": "Step-by-step official tutorial building a complete API with validation, models, and dependencies."
+        },
+        "strengthen": {
+          "title": "FastAPI Advanced User Guide",
+          "url": "https://fastapi.tiangolo.com/advanced/",
+          "provider": "FastAPI",
+          "type": "docs",
+          "description": "Advanced patterns including custom responses, middleware, background tasks, and WebSockets."
+        }
+      }
+    },
+    {
+      "id": "database-modeling",
+      "name": "Database Modeling & ORMs",
+      "description": "Entity relationships, normalization, SQLAlchemy models, migrations, and connecting Python applications to databases.",
+      "prerequisites": ["sql-databases", "python-data-structures"],
+      "resources": {
+        "learn": {
+          "title": "SQLAlchemy Unified Tutorial",
+          "url": "https://docs.sqlalchemy.org/en/20/tutorial/index.html",
+          "provider": "SQLAlchemy",
+          "type": "tutorial",
+          "description": "Official tutorial covering Core and ORM usage, models, sessions, and querying patterns."
+        },
+        "strengthen": {
+          "title": "Alembic — Database Migrations",
+          "url": "https://alembic.sqlalchemy.org/en/latest/tutorial.html",
+          "provider": "SQLAlchemy",
+          "type": "docs",
+          "description": "Guide to managing database schema changes with Alembic migration scripts."
+        }
+      }
+    },
+    {
+      "id": "authentication-concepts",
+      "name": "Authentication & Authorization",
+      "description": "Password hashing, JWT tokens, OAuth2 flows, role-based access, and securing API endpoints.",
+      "prerequisites": ["fastapi-fundamentals"],
+      "resources": {
+        "learn": {
+          "title": "Security — FastAPI Docs",
+          "url": "https://fastapi.tiangolo.com/tutorial/security/",
+          "provider": "FastAPI",
+          "type": "tutorial",
+          "description": "Official guide implementing OAuth2 with Password flow, JWT tokens, and user authentication in FastAPI."
+        },
+        "strengthen": {
+          "title": "OWASP Authentication Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+          "provider": "OWASP",
+          "type": "docs",
+          "description": "Security-focused reference covering credential storage, session management, and common authentication pitfalls."
+        }
+      }
+    },
+    {
+      "id": "backend-testing",
+      "name": "Backend Testing",
+      "description": "pytest, test fixtures, mocking, testing API endpoints, database test isolation, and test coverage.",
+      "prerequisites": ["fastapi-fundamentals"],
+      "resources": {
+        "learn": {
+          "title": "Testing — FastAPI Docs",
+          "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+          "provider": "FastAPI",
+          "type": "tutorial",
+          "description": "Official guide to testing FastAPI applications using TestClient and pytest."
+        },
+        "strengthen": {
+          "title": "Effective Python Testing with pytest",
+          "url": "https://realpython.com/pytest-python-testing/",
+          "provider": "Real Python",
+          "type": "tutorial",
+          "description": "Comprehensive pytest guide covering fixtures, parametrize, mocking, and test organization."
+        }
+      }
+    },
+    {
+      "id": "deployment-basics",
+      "name": "Deployment Basics",
+      "description": "Docker containers, environment variables, ASGI servers (Uvicorn), CI/CD concepts, and deploying to cloud platforms.",
+      "prerequisites": ["fastapi-fundamentals", "database-modeling"],
+      "resources": {
+        "learn": {
+          "title": "Deployment — FastAPI Docs",
+          "url": "https://fastapi.tiangolo.com/deployment/",
+          "provider": "FastAPI",
+          "type": "tutorial",
+          "description": "Official guide on deploying FastAPI with Uvicorn, Docker, and cloud providers."
+        },
+        "strengthen": {
+          "title": "Docker Getting Started Guide",
+          "url": "https://docs.docker.com/get-started/",
+          "provider": "Docker",
+          "type": "tutorial",
+          "description": "Official Docker tutorial covering images, containers, volumes, multi-stage builds, and Compose."
+        }
+      }
+    },
+    {
+      "id": "data-manipulation-pandas",
+      "name": "Data Manipulation with pandas",
+      "description": "DataFrames, Series, indexing, filtering, groupby, merging, reshaping, and handling missing data.",
+      "prerequisites": ["python-fundamentals"],
+      "resources": {
+        "learn": {
+          "title": "Getting started — pandas docs",
+          "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html",
+          "provider": "pandas",
+          "type": "tutorial",
+          "description": "Official introductory tutorials covering DataFrames, selection, grouping, and reshaping."
+        },
+        "strengthen": {
+          "title": "pandas User Guide",
+          "url": "https://pandas.pydata.org/docs/user_guide/index.html",
+          "provider": "pandas",
+          "type": "docs",
+          "description": "Comprehensive reference covering advanced indexing, time series, categorical data, and performance."
+        }
+      }
+    },
+    {
+      "id": "data-visualization",
+      "name": "Data Visualization",
+      "description": "Chart types, Matplotlib basics, Seaborn statistical plots, choosing appropriate visualizations, and labeling.",
+      "prerequisites": ["data-manipulation-pandas"],
+      "resources": {
+        "learn": {
+          "title": "Matplotlib Tutorials",
+          "url": "https://matplotlib.org/stable/tutorials/index.html",
+          "provider": "Matplotlib",
+          "type": "tutorial",
+          "description": "Official tutorials covering figures, axes, plots, styling, and common chart types."
+        },
+        "strengthen": {
+          "title": "Seaborn Tutorial",
+          "url": "https://seaborn.pydata.org/tutorial.html",
+          "provider": "Seaborn",
+          "type": "tutorial",
+          "description": "Guide to statistical visualization with Seaborn including distributions, relationships, and categorical plots."
+        }
+      }
+    },
+    {
+      "id": "descriptive-statistics",
+      "name": "Descriptive Statistics",
+      "description": "Mean, median, mode, standard deviation, percentiles, distributions, correlation, and summarizing datasets.",
+      "prerequisites": [],
+      "resources": {
+        "learn": {
+          "title": "Statistics and Probability — Khan Academy",
+          "url": "https://www.khanacademy.org/math/statistics-probability",
+          "provider": "Khan Academy",
+          "type": "course",
+          "description": "Free course covering descriptive statistics, distributions, probability, and inference fundamentals."
+        },
+        "strengthen": {
+          "title": "Think Stats (2nd edition)",
+          "url": "https://greenteapress.com/thinkstats2/html/index.html",
+          "provider": "Green Tea Press",
+          "type": "docs",
+          "description": "Free online book teaching statistics through Python and real datasets, including distributions and hypothesis testing."
+        }
+      }
+    },
+    {
+      "id": "exploratory-data-analysis",
+      "name": "Exploratory Data Analysis",
+      "description": "Systematic investigation of datasets using summary statistics, visualizations, pattern detection, and hypothesis formation.",
+      "prerequisites": ["data-manipulation-pandas", "descriptive-statistics", "data-visualization"],
+      "resources": {
+        "learn": {
+          "title": "Data Analysis with Python — freeCodeCamp",
+          "url": "https://www.freecodecamp.org/learn/data-analysis-with-python/",
+          "provider": "freeCodeCamp",
+          "type": "course",
+          "description": "Hands-on course covering data analysis workflows including Jupyter, pandas, and visualization for EDA."
+        },
+        "strengthen": {
+          "title": "Python Data Science Handbook — EDA chapters",
+          "url": "https://jakevdp.github.io/PythonDataScienceHandbook/04.00-introduction-to-matplotlib.html",
+          "provider": "Jake VanderPlas",
+          "type": "docs",
+          "description": "Free online book chapters on Matplotlib, pandas visualization, and exploratory workflows with real data."
+        }
+      }
+    },
+    {
+      "id": "data-cleaning",
+      "name": "Data Cleaning & Preparation",
+      "description": "Handling missing values, type conversion, outlier detection, deduplication, string normalization, and data validation.",
+      "prerequisites": ["data-manipulation-pandas", "sql-databases"],
+      "resources": {
+        "learn": {
+          "title": "Working with Missing Data — pandas",
+          "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+          "provider": "pandas",
+          "type": "docs",
+          "description": "Official guide on detecting, filling, and handling missing values in DataFrames."
+        },
+        "strengthen": {
+          "title": "Data Cleaning with Python — Real Python",
+          "url": "https://realpython.com/python-data-cleaning-numpy-pandas/",
+          "provider": "Real Python",
+          "type": "tutorial",
+          "description": "Practical walkthrough of cleaning messy real-world datasets using pandas and NumPy."
+        }
+      }
+    },
+    {
+      "id": "reporting-communication",
+      "name": "Reporting & Communication",
+      "description": "Jupyter notebooks, structuring findings, writing conclusions, audience-appropriate presentations, and reproducible reports.",
+      "prerequisites": ["exploratory-data-analysis"],
+      "resources": {
+        "learn": {
+          "title": "Communicating Data Findings — Google Data Analytics",
+          "url": "https://www.coursera.org/lecture/share-data-through-the-art-of-visualization/data-storytelling-steps-C7Ih4",
+          "provider": "Google / Coursera",
+          "type": "course",
+          "description": "Free lecture on structuring data stories, choosing key insights, and presenting findings to stakeholders."
+        },
+        "strengthen": {
+          "title": "Storytelling with Data (summary resources)",
+          "url": "https://www.storytellingwithdata.com/chart-guide",
+          "provider": "Storytelling with Data",
+          "type": "docs",
+          "description": "Chart selection guide and best practices for presenting data findings clearly to stakeholders."
+        }
+      }
+    }
+  ]
+}
