@@ -63,7 +63,7 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-5xl mx-auto px-4 py-6 sm:py-8">
-        <nav className="mb-6">
+        <nav className="mb-6 flex items-center justify-between">
           <button
             onClick={clearRole}
             className="inline-flex items-center gap-1 text-sm text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-md px-2 py-1 -ml-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors"
@@ -71,6 +71,18 @@ function App() {
           >
             <span aria-hidden="true">←</span>
             <span>Choose a different role</span>
+          </button>
+          <button
+            onClick={clearRole}
+            className="focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded"
+            aria-label="SkillBridge home"
+          >
+            <img
+              src="/Logo/onlylogo.png"
+              alt=""
+              aria-hidden="true"
+              className="h-7 sm:h-8"
+            />
           </button>
         </nav>
 

@@ -9,7 +9,12 @@ export function RoleSelector({ roles, onSelectRole }: RoleSelectorProps) {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4 py-12">
       <header className="text-center mb-10 max-w-2xl">
-        <h1 className="text-4xl font-bold text-gray-900 mb-3">SkillBridge</h1>
+        <img
+          src="/Logo/onlytext.png"
+          alt="SkillBridge"
+          className="h-30 sm:h-30 mx-auto"
+        />
+        <h1 className="sr-only">SkillBridge</h1>
         <p className="text-lg text-gray-600">
           Choose your target role, tell us what you already know, and get a
           personalized learning path — ordered by prerequisites, with
