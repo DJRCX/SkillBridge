@@ -51,6 +51,9 @@ Implementation plan for SkillBridge — a static client-side application that ge
 - [ ] 15. Documentation Completion and Submission
   Finalize README (done). Ensure .kiro directory committed. Initialize Git repository and push to GitHub. Verify production deployment accessible. Record demo video (under 3 minutes). Submit to hackathon.
 
+- [x] 16. Make Existing Personalization Capabilities Discoverable
+  Post-release UX improvement to expose existing URL-state and live-recalculation features. Added "Copy My Path" button using Clipboard API with success/failure feedback. Added live-update discovery text to assessment heading. Added ordering explanation to learning path heading. No engine, schema, or architecture changes. 201 tests passing.
+
 ## Task Dependency Graph
 
 ```json

@@ -1,3 +1,4 @@
+import { useState, useCallback } from 'react'
 import type { Tier, Skill } from '../engine/types'
 
 interface LearningPathProps {
@@ -26,10 +27,18 @@ export function LearningPath({ tiers, skills, roleName }: LearningPathProps) {
   return (
     <section aria-label="Learning path">
       <header className="mb-6">
-        <h2 className="text-lg font-bold text-gray-900">
-          Your Learning Path
-        </h2>
-        <p className="mt-1 text-sm text-gray-600">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-bold text-gray-900">
+              Your Learning Path
+            </h2>
+            <p className="mt-0.5 text-xs text-gray-500">
+              Skills are ordered by prerequisites and unlock potential.
+            </p>
+          </div>
+          <CopyPathButton />
+        </div>
+        <p className="mt-2 text-sm text-gray-600">
           {learnCount > 0 && (
             <span className="font-medium text-blue-700">{learnCount} to learn</span>
           )}
@@ -51,6 +60,43 @@ export function LearningPath({ tiers, skills, roleName }: LearningPathProps) {
         ))}
       </div>
     </section>
+  )
+}
+
+function CopyPathButton() {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
+
+  const handleCopy = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setStatus('copied')
+      setTimeout(() => setStatus('idle'), 2000)
+    } catch {
+      setStatus('failed')
+      setTimeout(() => setStatus('idle'), 3000)
+    }
+  }, [])
+
+  const label =
+    status === 'copied' ? 'Copied!' :
+    status === 'failed' ? 'Could not copy' :
+    'Copy My Path'
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      aria-label="Copy your learning path URL to clipboard"
+      className={`shrink-0 text-xs font-medium px-3 py-1.5 rounded-md border transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer ${
+        status === 'copied'
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : status === 'failed'
+          ? 'bg-red-50 text-red-600 border-red-200'
+          : 'bg-white text-gray-600 border-gray-300 hover:border-indigo-400 hover:text-indigo-700'
+      }`}
+    >
+      {label}
+    </button>
   )
 }
 

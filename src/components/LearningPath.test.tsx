@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { render, screen, within, fireEvent, act } from '@testing-library/react'
 import { LearningPath } from './LearningPath'
 import type { Skill, Tier, TierSkill } from '../engine/types'
 
@@ -335,6 +335,126 @@ describe('LearningPath', () => {
       expect(screen.getByText('CSS Fundamentals')).toBeInTheDocument()
       expect(screen.getByText('1 to learn')).toBeInTheDocument()
       expect(screen.getByText('1 to strengthen')).toBeInTheDocument()
+    })
+  })
+
+  describe('Copy My Path button', () => {
+    const singleTier: Tier[] = [
+      { level: 1, skills: [makeTierSkill('html', 'learn', 'E.')] },
+    ]
+
+    beforeEach(() => {
+      vi.restoreAllMocks()
+    })
+
+    it('renders the Copy My Path button', () => {
+      render(<LearningPath tiers={singleTier} skills={testSkills} roleName="Frontend Developer" />)
+      expect(screen.getByRole('button', { name: /copy your learning path/i })).toBeInTheDocument()
+    })
+
+    it('button has an accessible name', () => {
+      render(<LearningPath tiers={singleTier} skills={testSkills} roleName="Frontend Developer" />)
+      const button = screen.getByRole('button', { name: /copy your learning path/i })
+      expect(button).toHaveAttribute('aria-label')
+    })
+
+    it('clicking calls navigator.clipboard.writeText with the current URL', async () => {
+      const mockWriteText = vi.fn().mockResolvedValue(undefined)
+      Object.assign(navigator, { clipboard: { writeText: mockWriteText } })
+
+      render(<LearningPath tiers={singleTier} skills={testSkills} roleName="Frontend Developer" />)
+      const button = screen.getByRole('button', { name: /copy your learning path/i })
+
+      await act(async () => {
+        fireEvent.click(button)
+      })
+
+      expect(mockWriteText).toHaveBeenCalledWith(window.location.href)
+    })
+
+    it('shows "Copied!" after successful copy', async () => {
+      const mockWriteText = vi.fn().mockResolvedValue(undefined)
+      Object.assign(navigator, { clipboard: { writeText: mockWriteText } })
+
+      render(<LearningPath tiers={singleTier} skills={testSkills} roleName="Frontend Developer" />)
+      const button = screen.getByRole('button', { name: /copy your learning path/i })
+
+      await act(async () => {
+        fireEvent.click(button)
+      })
+
+      expect(screen.getByText('Copied!')).toBeInTheDocument()
+    })
+
+    it('returns to normal state after timeout', async () => {
+      vi.useFakeTimers()
+      const mockWriteText = vi.fn().mockResolvedValue(undefined)
+      Object.assign(navigator, { clipboard: { writeText: mockWriteText } })
+
+      render(<LearningPath tiers={singleTier} skills={testSkills} roleName="Frontend Developer" />)
+      const button = screen.getByRole('button', { name: /copy your learning path/i })
+
+      await act(async () => {
+        fireEvent.click(button)
+      })
+
+      expect(screen.getByText('Copied!')).toBeInTheDocument()
+
+      act(() => {
+        vi.advanceTimersByTime(2500)
+      })
+
+      expect(screen.getByText('Copy My Path')).toBeInTheDocument()
+      vi.useRealTimers()
+    })
+
+    it('does not crash on clipboard failure', async () => {
+      const mockWriteText = vi.fn().mockRejectedValue(new Error('Not allowed'))
+      Object.assign(navigator, { clipboard: { writeText: mockWriteText } })
+
+      render(<LearningPath tiers={singleTier} skills={testSkills} roleName="Frontend Developer" />)
+      const button = screen.getByRole('button', { name: /copy your learning path/i })
+
+      await act(async () => {
+        fireEvent.click(button)
+      })
+
+      // Should not crash — component should still be rendered
+      expect(button).toBeInTheDocument()
+    })
+
+    it('does not show "Copied!" on failure', async () => {
+      const mockWriteText = vi.fn().mockRejectedValue(new Error('Not allowed'))
+      Object.assign(navigator, { clipboard: { writeText: mockWriteText } })
+
+      render(<LearningPath tiers={singleTier} skills={testSkills} roleName="Frontend Developer" />)
+      const button = screen.getByRole('button', { name: /copy your learning path/i })
+
+      await act(async () => {
+        fireEvent.click(button)
+      })
+
+      expect(screen.queryByText('Copied!')).not.toBeInTheDocument()
+      expect(screen.getByText('Could not copy')).toBeInTheDocument()
+    })
+
+    it('is keyboard activatable', () => {
+      render(<LearningPath tiers={singleTier} skills={testSkills} roleName="Frontend Developer" />)
+      const button = screen.getByRole('button', { name: /copy your learning path/i })
+      button.focus()
+      expect(document.activeElement).toBe(button)
+    })
+  })
+
+  describe('ordering explanation', () => {
+    it('renders the ordering explanation text', () => {
+      const tiers: Tier[] = [
+        { level: 1, skills: [makeTierSkill('html', 'learn', 'E.')] },
+      ]
+
+      render(<LearningPath tiers={tiers} skills={testSkills} roleName="Frontend Developer" />)
+
+      expect(screen.getByText(/ordered by prerequisites and unlock potential/i)).toBeInTheDocument()
     })
   })
 })

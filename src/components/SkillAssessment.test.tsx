@@ -213,4 +213,12 @@ describe('SkillAssessment', () => {
       expect(screen.getByRole('list', { name: 'Skills to assess' })).toBeInTheDocument()
     })
   })
+
+  describe('live-update discoverability', () => {
+    it('renders the live-update explanatory text', () => {
+      renderAssessment()
+
+      expect(screen.getByText(/your path updates as you assess/i)).toBeInTheDocument()
+    })
+  })
 })

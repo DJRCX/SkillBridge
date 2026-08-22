@@ -19,11 +19,11 @@ export function SkillAssessment({
 }: SkillAssessmentProps) {
   return (
     <section aria-label="Skill assessment">
-      <h2 className="text-lg font-semibold text-gray-800 mb-2">
+      <h2 className="text-lg font-semibold text-gray-800 mb-1">
         Assess your skills
       </h2>
       <p className="text-xs text-gray-500 mb-4">
-        Rate each skill honestly — this drives your personalized path.
+        Your path updates as you assess your skills.
       </p>
 
       <div className="space-y-3" role="list" aria-label="Skills to assess">
