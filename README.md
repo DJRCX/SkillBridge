@@ -69,7 +69,7 @@ The entire pipeline is deterministic. There is no runtime AI, no LLM, no externa
 
 **Install and run:**
 ```bash
-git clone <GITHUB_REPOSITORY_URL>
+git clone https://github.com/DJRCX/SkillBridge.git
 cd SkillBridge
 npm install
 npm run dev
